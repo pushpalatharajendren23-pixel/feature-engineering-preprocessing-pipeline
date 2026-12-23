@@ -1,0 +1,57 @@
+
+# Feature Engineering & Preprocessing Pipeline
+
+import numpy as np
+
+# 1. Create sample dataset
+data = np.array([
+    [20, 30000],
+    [25, 40000],
+    [30, 50000],
+    [35, 60000],
+    [40, 70000]
+], dtype=float)
+
+print("ORIGINAL DATA:")
+print(data)
+
+# 2. Handle missing values
+data[1, 1] = np.nan
+print("\nDATA WITH MISSING VALUE:")
+print(data)
+
+# Replace missing value with column mean
+mean_value = np.nanmean(data[:, 1])
+data[np.isnan(data[:, 1]), 1] = mean_value
+
+print("\nAFTER MISSING VALUE HANDLING:")
+print(data)
+
+# 3. Feature Engineering
+experience = data[:, 0] - 18
+data = np.column_stack((data, experience))
+
+print("\nAFTER FEATURE ENGINEERING:")
+print(data)
+
+# 4. Feature Scaling (Min-Max)
+minimum = data.min(axis=0)
+maximum = data.max(axis=0)
+
+scaled_data = (data - minimum) / (maximum - minimum)
+
+print("\nAFTER FEATURE SCALING:")
+print(np.round(scaled_data, 2))
+
+# 5. Train-Test Split
+train_data = scaled_data[:4]
+test_data = scaled_data[4:]
+
+print("\nTRAINING DATA:")
+print(train_data)
+
+print("\nTESTING DATA:")
+print(test_data)
+
+print("\nPREPROCESSING COMPLETED SUCCESSFULLY!")
+
